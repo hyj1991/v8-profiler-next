@@ -1,4 +1,5 @@
 name: Continuous integration
+
 on:
   push:
     branches: [ '**' ]
@@ -6,13 +7,14 @@ on:
     branches: [ '**' ]
   schedule:
     - cron: '0 2 * * *'
+
 jobs:
   ubuntu:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        node-version: [ 12, 14, 16, 18, 20 ]
+        node-version: [ 12, 14, 16, 18, 20, 22, 24 ]
     steps:
     - name: Set up Python
       uses: actions/setup-python@v4
@@ -37,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: [ 12, 14, 16, 18, 20 ]
+        node-version: [ 12, 14, 16, 18, 20, 22, 24 ]
     steps:
     - name: Set up Python
       uses: actions/setup-python@v4
